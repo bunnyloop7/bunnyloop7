@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hi, I'm bunnyloop7 👋
+# Hi, I'm bunny seo 👋
 
 **Open-Source Contributor · AI Agent Tooling & Developer Workflows**
 
