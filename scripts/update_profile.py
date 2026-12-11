@@ -367,6 +367,62 @@ def format_date_tick(dt: datetime, span_days: float) -> str:
     return dt.strftime("%b %d")
 
 
+def monotone_cubic_path(coords: list[tuple[float, float]]) -> str:
+    """Build a smooth monotone cubic Bezier SVG path (Fritsch-Carlson) that never overshoots."""
+    n = len(coords)
+    if n == 0:
+        return ""
+    if n == 1:
+        return f"M {coords[0][0]:.1f} {coords[0][1]:.1f}"
+    if n == 2:
+        (x0, y0), (x1, y1) = coords
+        return f"M {x0:.1f} {y0:.1f} L {x1:.1f} {y1:.1f}"
+
+    xs = [p[0] for p in coords]
+    ys = [p[1] for p in coords]
+    dx = [xs[i + 1] - xs[i] for i in range(n - 1)]
+    dy = [ys[i + 1] - ys[i] for i in range(n - 1)]
+    secants = [dy[i] / dx[i] if dx[i] > 1e-6 else 0.0 for i in range(n - 1)]
+
+    tangents = [0.0] * n
+    tangents[0] = secants[0]
+    tangents[-1] = secants[-1]
+    for i in range(1, n - 1):
+        if secants[i - 1] * secants[i] <= 0:
+            tangents[i] = 0.0
+        else:
+            tangents[i] = 0.5 * (secants[i - 1] + secants[i])
+
+    for i in range(n - 1):
+        s = secants[i]
+        if abs(s) < 1e-9:
+            tangents[i] = 0.0
+            tangents[i + 1] = 0.0
+        else:
+            a = tangents[i] / s
+            b = tangents[i + 1] / s
+            hypot = math.hypot(a, b)
+            if hypot > 3.0:
+                scale = 3.0 / hypot
+                tangents[i] = scale * a * s
+                tangents[i + 1] = scale * b * s
+
+    cmds = [f"M {xs[0]:.1f} {ys[0]:.1f}"]
+    for i in range(n - 1):
+        h = dx[i]
+        if h <= 1e-6:
+            cmds.append(f"L {xs[i + 1]:.1f} {ys[i + 1]:.1f}")
+            continue
+        cp1x = xs[i] + h / 3.0
+        cp1y = ys[i] + tangents[i] * h / 3.0
+        cp2x = xs[i + 1] - h / 3.0
+        cp2y = ys[i + 1] - tangents[i + 1] * h / 3.0
+        cmds.append(
+            f"C {cp1x:.1f} {cp1y:.1f}, {cp2x:.1f} {cp2y:.1f}, {xs[i + 1]:.1f} {ys[i + 1]:.1f}"
+        )
+    return " ".join(cmds)
+
+
 def render_external_prs_svg(
     *,
     theme_name: str,
@@ -502,15 +558,30 @@ def render_star_history_svg(
 
     # Gridlines and Y ticks
     grid_parts: list[str] = []
+    y_tick_labels: list[str] = []
     for tick in y_ticks:
         y = map_y(tick)
-        dash = "" if tick == 0 else 'stroke-dasharray="3 3"'
+        if tick > 0:
+            grid_parts.append(
+                f'<line x1="{plot_left:.1f}" y1="{y:.1f}" x2="{plot_right:.1f}" y2="{y:.1f}" '
+                f'stroke="{c["grid"]}" stroke-width="1.2" stroke-dasharray="4 4"/>'
+            )
+        # Small hand-drawn tick mark on Y-axis
         grid_parts.append(
-            f'<line x1="{plot_left:.1f}" y1="{y:.1f}" x2="{plot_right:.1f}" y2="{y:.1f}" '
-            f'stroke="{c["grid"]}" stroke-width="1" {dash}/>'
-            f'<text x="{plot_left - 8:.1f}" y="{y + 3.5:.1f}" text-anchor="end" class="f" '
-            f'fill="{c["subtle"]}" font-size="10">{format_int(tick)}</text>'
+            f'<line x1="{plot_left - 4:.1f}" y1="{y:.1f}" x2="{plot_left:.1f}" y2="{y:.1f}" '
+            f'stroke="{c["muted"]}" stroke-width="1.6" stroke-linecap="round"/>'
         )
+        y_tick_labels.append(
+            f'<text x="{plot_left - 9:.1f}" y="{y + 3.5:.1f}" text-anchor="end" class="xkcd" '
+            f'fill="{c["muted"]}" font-size="10.5">{format_int(tick)}</text>'
+        )
+
+    # Hand-drawn L-shaped X & Y axes (xkcd / star-history style)
+    axes_svg = (
+        f'<path d="M {plot_left:.1f} {plot_top - 4:.1f} L {plot_left:.1f} {plot_bottom:.1f} '
+        f'L {plot_right + 4:.1f} {plot_bottom:.1f}" fill="none" stroke="{c["muted"]}" '
+        f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
 
     # X ticks (start, mid, end)
     dt_start = series[0][0]
@@ -521,45 +592,46 @@ def render_star_history_svg(
         (plot_left + plot_w / 2.0, format_date_tick(dt_mid, span_days), "middle"),
         (plot_right, format_date_tick(dt_end, span_days), "end"),
     ]
+    x_tick_marks = [
+        f'<line x1="{x:.1f}" y1="{plot_bottom:.1f}" x2="{x:.1f}" y2="{plot_bottom + 4:.1f}" '
+        f'stroke="{c["muted"]}" stroke-width="1.6" stroke-linecap="round"/>'
+        for x, _, _ in x_ticks
+    ]
     x_tick_parts = [
-        f'<text x="{x:.1f}" y="{plot_bottom + 15:.1f}" text-anchor="{anchor}" class="f" '
-        f'fill="{c["subtle"]}" font-size="10">{html.escape(label)}</text>'
+        f'<text x="{x:.1f}" y="{plot_bottom + 17:.1f}" text-anchor="{anchor}" class="xkcd" '
+        f'fill="{c["muted"]}" font-size="10.5">{html.escape(label)}</text>'
         for x, label, anchor in x_ticks
     ]
 
-    # Build step-friendly cumulative line (horizontal then vertical jump looks crisp and truthful for star events)
-    coords: list[tuple[float, float]] = [(map_x(dt), map_y(val)) for dt, val in series]
-    line_cmds: list[str] = []
-    for i, (x, y) in enumerate(coords):
-        if i == 0:
-            line_cmds.append(f"M {x:.1f} {y:.1f}")
+    # Build smooth monotone cubic curve (just like star-history.com / chart.xkcd)
+    raw_coords: list[tuple[float, float]] = [(map_x(dt), map_y(val)) for dt, val in series]
+    # Deduplicate points that collapse to nearly identical X pixels so spline stays smooth
+    coords: list[tuple[float, float]] = []
+    for x, y in raw_coords:
+        if coords and abs(x - coords[-1][0]) < 2.0:
+            coords[-1] = (x, y)
         else:
-            prev_y = coords[i - 1][1]
-            # Smooth line when many points, clean step-to-point for crisp star history
-            if len(coords) <= 16:
-                line_cmds.append(f"L {x:.1f} {prev_y:.1f}")
-            line_cmds.append(f"L {x:.1f} {y:.1f}")
+            coords.append((x, y))
+    if len(coords) == 1:
+        coords.insert(0, (plot_left, plot_bottom))
 
-    line_d = " ".join(line_cmds)
+    line_d = monotone_cubic_path(coords)
     area_d = f"{line_d} L {coords[-1][0]:.1f} {plot_bottom:.1f} L {coords[0][0]:.1f} {plot_bottom:.1f} Z"
 
-    # Plot milestone dots (skip start baseline and trailing flat extension dot unless it's the only point)
+    # Hand-drawn milestone dots
     dot_parts: list[str] = []
     if total_stars > 0:
-        star_pts = [
-            (map_x(dt), map_y(val))
-            for idx, (dt, val) in enumerate(series)
-            if idx > 0 and val > series[idx - 1][1]
-        ]
-        if len(star_pts) <= 20:
-            for x, y in star_pts:
+        if len(coords) <= 18:
+            for idx, (x, y) in enumerate(coords):
+                if idx == 0 and y >= plot_bottom - 0.5:
+                    continue
                 dot_parts.append(
-                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.2" fill="{c["bg"]}" stroke="{c["gold"]}" stroke-width="2"/>'
+                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="{c["bg"]}" stroke="{c["gold"]}" stroke-width="2.2"/>'
                 )
         lx, ly = coords[-1]
         dot_parts.append(
-            f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="5.5" fill="{c["gold"]}" opacity="0.22"/>'
-            f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.2" fill="{c["gold"]}"/>'
+            f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="5.8" fill="{c["gold"]}" opacity="0.22"/>'
+            f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.5" fill="{c["gold"]}"/>'
         )
 
     # Bottom repo legend
@@ -580,14 +652,20 @@ def render_star_history_svg(
     star_pill_cx = star_pill_x + star_pill_w / 2.0
 
     grad_id = f"starArea_{theme_name}"
+    xkcd_id = f"xkcdify_{theme_name}"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Star History: {total_stars} total stars across {len(public_repos)} public repositories">
   <defs>
     <style>
       .f {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
+      .xkcd {{ font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', 'Bradley Hand', cursive, sans-serif; }}
     </style>
+    <filter id="{xkcd_id}" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
     <linearGradient id="{grad_id}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{c['gold']}" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="{c['gold']}" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="{c['gold']}" stop-opacity="0.01"/>
     </linearGradient>
   </defs>
@@ -604,12 +682,17 @@ def render_star_history_svg(
     <text x="{star_pill_cx:.1f}" y="17.5" text-anchor="middle" class="f" fill="{c['gold']}" font-size="13" font-weight="800">{html.escape(star_pill_text)}</text>
   </g>
 
-  <!-- Chart -->
-  <g>
+  <!-- Hand-drawn XKCD-style Chart -->
+  <g filter="url(#{xkcd_id})">
     {''.join(grid_parts)}
     <path d="{area_d}" fill="url(#{grad_id})"/>
-    <path d="{line_d}" fill="none" stroke="{c['gold']}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    {axes_svg}
+    {''.join(x_tick_marks)}
+    <path d="{line_d}" fill="none" stroke="{c['gold']}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
     {''.join(dot_parts)}
+  </g>
+  <g>
+    {''.join(y_tick_labels)}
     {''.join(x_tick_parts)}
   </g>
 

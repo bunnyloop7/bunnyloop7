@@ -188,6 +188,25 @@ class TestUpdateProfile(unittest.TestCase):
             self.assertEqual(saved[-1]["total_stars"], 5)
             self.assertEqual(series_grown[-1], (now, 5))
 
+    def test_monotone_cubic_path_and_xkcd_filter(self) -> None:
+        path = up.monotone_cubic_path([(0.0, 100.0), (50.0, 75.0), (100.0, 20.0), (150.0, 20.0)])
+        self.assertTrue(path.startswith("M 0.0 100.0"))
+        self.assertIn("C ", path)
+        now = datetime(2026, 12, 12, tzinfo=timezone.utc)
+        svg = up.render_star_history_svg(
+            theme_name="dark",
+            total_stars=4,
+            public_repos=[{"name": "giterview", "stargazers_count": 3}],
+            series=[
+                (datetime(2026, 12, 4, tzinfo=timezone.utc), 0),
+                (datetime(2026, 12, 6, tzinfo=timezone.utc), 2),
+                (now, 4),
+            ],
+        )
+        ET.fromstring(svg)
+        self.assertIn("xkcdify_dark", svg)
+        self.assertIn("feDisplacementMap", svg)
+
 
 if __name__ == "__main__":
     unittest.main()
