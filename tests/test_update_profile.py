@@ -1,0 +1,116 @@
+import unittest
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import update_profile as up  # noqa: E402
+
+
+class TestUpdateProfile(unittest.TestCase):
+    def test_nice_y_ticks_zero_and_small(self) -> None:
+        self.assertEqual(up.nice_y_ticks(0), (4, [0, 1, 2, 3, 4]))
+        self.assertEqual(up.nice_y_ticks(3), (4, [0, 1, 2, 3, 4]))
+        top, ticks = up.nice_y_ticks(47)
+        self.assertGreaterEqual(top, 47)
+        self.assertEqual(ticks[0], 0)
+        self.assertEqual(ticks[-1], top)
+        self.assertTrue(all(isinstance(t, int) for t in ticks))
+
+    def test_build_cumulative_star_series_empty(self) -> None:
+        now = datetime(2026, 12, 12, tzinfo=timezone.utc)
+        series = up.build_cumulative_star_series([], None, now)
+        self.assertEqual(len(series), 2)
+        self.assertEqual(series[0][1], 0)
+        self.assertEqual(series[-1][1], 0)
+        self.assertLess(series[0][0], series[-1][0])
+
+    def test_build_cumulative_star_series_same_timestamp_merges(self) -> None:
+        now = datetime(2026, 12, 12, tzinfo=timezone.utc)
+        ts = datetime(2026, 12, 10, 12, 0, tzinfo=timezone.utc)
+        created = datetime(2026, 12, 1, 0, 0, tzinfo=timezone.utc)
+        series = up.build_cumulative_star_series([ts, ts], created, now)
+        self.assertEqual(series[0], (created, 0))
+        self.assertEqual(series[1], (ts, 2))
+        self.assertEqual(series[-1], (now, 2))
+
+    def test_render_external_prs_svg_valid_xml_and_overflow(self) -> None:
+        breakdown = [
+            ("org/repo-1", 10),
+            ("org/repo-2", 6),
+            ("org/repo-3", 4),
+            ("org/repo-4", 2),
+            ("org/repo-5", 1),
+            ("org/repo-<6>&x", 1),
+        ]
+        for theme in ("dark", "light"):
+            svg = up.render_external_prs_svg(
+                theme_name=theme,
+                total_merged=24,
+                unique_repos=6,
+                total_open=3,
+                contributions_1y=1865,
+                repo_breakdown=breakdown,
+            )
+            ET.fromstring(svg)
+            self.assertIn("24", svg)
+            self.assertIn("+2 other repos", svg)
+
+    def test_render_external_prs_svg_zero_prs(self) -> None:
+        svg = up.render_external_prs_svg(
+            theme_name="dark",
+            total_merged=0,
+            unique_repos=0,
+            total_open=0,
+            contributions_1y=None,
+            repo_breakdown=[],
+        )
+        ET.fromstring(svg)
+        self.assertIn("No merged external PRs yet.", svg)
+
+    def test_render_star_history_svg_valid_xml_and_large_numbers(self) -> None:
+        now = datetime(2026, 12, 12, tzinfo=timezone.utc)
+        series = [
+            (datetime(2026, 12, 1, tzinfo=timezone.utc), 0),
+            (datetime(2026, 12, 4, tzinfo=timezone.utc), 1),
+            (datetime(2026, 12, 11, tzinfo=timezone.utc), 12345),
+            (now, 12345),
+        ]
+        repos = [
+            {"name": "giterview", "stargazers_count": 12000},
+            {"name": "najeon", "stargazers_count": 345},
+        ]
+        for theme in ("dark", "light"):
+            svg = up.render_star_history_svg(
+                theme_name=theme,
+                total_stars=12345,
+                public_repos=repos,
+                series=series,
+            )
+            ET.fromstring(svg)
+            self.assertIn("★ 12,345", svg)
+
+    def test_escape_md_cell_and_recent_prs_table(self) -> None:
+        prs = [
+            {
+                "repo": "tox-dev/tox",
+                "number": 4591,
+                "title": "fix: handle a | b\ncase",
+                "url": "https://github.com/tox-dev/tox/pull/4591",
+                "merged_at": datetime(2026, 12, 10, tzinfo=timezone.utc),
+            }
+        ]
+        md = up.build_recent_prs_md("bunnyloop7", prs, total_merged=1)
+        self.assertIn("fix: handle a \\| b case (#4591)", md)
+        self.assertIn("`2026-12-10`", md)
+
+    def test_replace_section_roundtrip(self) -> None:
+        doc = "top\n<!-- A:START -->\nold\n<!-- A:END -->\nbottom\n"
+        out = up.replace_section(doc, "<!-- A:START -->", "<!-- A:END -->", "new")
+        self.assertEqual(out, "top\n<!-- A:START -->\nnew\n<!-- A:END -->\nbottom\n")
+
+
+if __name__ == "__main__":
+    unittest.main()

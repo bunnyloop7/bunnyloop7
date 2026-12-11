@@ -1,0 +1,75 @@
+name: Update Profile
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate contribution snake SVGs
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#8250df
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#a371f7
+
+      - name: Generate External PR counter, Star History SVGs, and update README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/update_profile.py \
+            --username "${{ github.repository_owner }}" \
+            --output-dir dist \
+            --readme README.md
+
+      - name: Publish generated SVGs to output branch
+        run: |
+          set -euo pipefail
+          TMP_DIR="$(mktemp -d)"
+          cp dist/*.svg "$TMP_DIR/"
+          cd "$TMP_DIR"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "chore: update generated profile SVGs"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
+
+      - name: Commit updated README if changed
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "chore: update profile stats"
+            git push origin HEAD:main
+          else
+            echo "README.md is already up to date."
+          fi
