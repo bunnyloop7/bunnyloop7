@@ -95,21 +95,30 @@ class GitHubClient:
     def __init__(self, token: str | None = None) -> None:
         self.token = token or os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
-    def _headers(self, accept: str = "application/vnd.github+json") -> dict[str, str]:
+    def _headers(self, accept: str = "application/vnd.github+json", *, use_auth: bool = True) -> dict[str, str]:
         headers = {
             "Accept": accept,
             "User-Agent": "bunnyloop7-profile-updater",
             "X-GitHub-Api-Version": "2022-11-28",
         }
-        if self.token:
+        if use_auth and self.token:
             headers["Authorization"] = f"Bearer {self.token}"
         return headers
 
     def get_json(self, path_or_url: str, accept: str = "application/vnd.github+json") -> Any:
         url = path_or_url if path_or_url.startswith("http") else f"{GITHUB_API}{path_or_url}"
-        req = urllib.request.Request(url, headers=self._headers(accept))
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+        req = urllib.request.Request(url, headers=self._headers(accept, use_auth=True))
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            # GitHub Actions repo-scoped GITHUB_TOKEN returns 403 on other public repos' REST endpoints;
+            # retry unauthenticated for public read endpoints.
+            if exc.code == 403 and self.token:
+                retry_req = urllib.request.Request(url, headers=self._headers(accept, use_auth=False))
+                with urllib.request.urlopen(retry_req, timeout=30) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            raise
 
     def graphql(self, query: str, variables: dict[str, Any]) -> Any:
         payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
@@ -147,7 +156,44 @@ class GitHubClient:
         return repos
 
     def get_repo_stargazer_timestamps(self, owner: str, repo_name: str) -> list[datetime]:
-        timestamps: list[datetime] = []
+        if self.token:
+            try:
+                timestamps: list[datetime] = []
+                cursor: str | None = None
+                query = """
+                query($owner: String!, $name: String!, $cursor: String) {
+                  repository(owner: $owner, name: $name) {
+                    stargazers(first: 100, after: $cursor) {
+                      edges {
+                        starredAt
+                      }
+                      pageInfo {
+                        hasNextPage
+                        endCursor
+                      }
+                    }
+                  }
+                }
+                """
+                while True:
+                    data = self.graphql(query, {"owner": owner, "name": repo_name, "cursor": cursor})
+                    repo_node = data.get("repository")
+                    if not repo_node:
+                        break
+                    sg = repo_node["stargazers"]
+                    for edge in sg.get("edges", []):
+                        starred_at = edge.get("starredAt")
+                        if starred_at:
+                            timestamps.append(parse_iso_utc(starred_at))
+                    page_info = sg.get("pageInfo", {})
+                    if not page_info.get("hasNextPage"):
+                        break
+                    cursor = page_info.get("endCursor")
+                return timestamps
+            except Exception:
+                pass
+
+        timestamps = []
         page = 1
         while True:
             batch = self.get_json(

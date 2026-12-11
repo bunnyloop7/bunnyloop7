@@ -111,6 +111,35 @@ class TestUpdateProfile(unittest.TestCase):
         out = up.replace_section(doc, "<!-- A:START -->", "<!-- A:END -->", "new")
         self.assertEqual(out, "top\n<!-- A:START -->\nnew\n<!-- A:END -->\nbottom\n")
 
+    def test_get_json_retries_unauthenticated_on_403(self) -> None:
+        import io
+        import urllib.error
+        from unittest import mock
+
+        calls: list[dict[str, str]] = []
+
+        class FakeResp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def fake_urlopen(req, timeout=30):
+            calls.append(dict(req.header_items()))
+            if "Authorization" in req.headers:
+                raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
+            return FakeResp(b'{"ok": true}')
+
+        client = up.GitHubClient(token="scoped-token")
+        with mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            result = client.get_json("/repos/bunnyloop7/giterview/stargazers")
+
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(len(calls), 2)
+        self.assertIn("Authorization", calls[0])
+        self.assertNotIn("Authorization", calls[1])
+
 
 if __name__ == "__main__":
     unittest.main()
