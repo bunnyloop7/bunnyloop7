@@ -15,15 +15,14 @@
 
 </div>
 
-<br />
+## 🛠️ Featured Projects
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/github-contribution-grid-snake.svg" />
-    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/github-contribution-grid-snake-dark.svg" />
-  </picture>
-</p>
+<!-- FEATURED-PROJECTS:START -->
+| Project | Description | Language | Stars |
+| :--- | :--- | :---: | :---: |
+| [**giterview**](https://github.com/bunnyloop7/giterview) | Cross-agent repository architecture Q&A & interview skill for Antigravity, Claude Code, Codex, OpenCode, and Grok Build | `Python` | ★ 3 |
+| [**najeon**](https://github.com/bunnyloop7/najeon) | Korean mother-of-pearl lacquerware (나전칠기) WebGL2 text & button agent skill | `HTML` | ★ 1 |
+<!-- FEATURED-PROJECTS:END -->
 
 ## 📊 Open-Source Impact & Star History
 
@@ -63,14 +62,15 @@
 <p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 11 merged external PRs →</a></p>
 <!-- RECENT-PRS:END -->
 
-## 🛠️ Featured Projects
+## 🐍 Contribution Graph
 
-<!-- FEATURED-PROJECTS:START -->
-| Project | Description | Language | Stars |
-| :--- | :--- | :---: | :---: |
-| [**giterview**](https://github.com/bunnyloop7/giterview) | Cross-agent repository architecture Q&A & interview skill for Antigravity, Claude Code, Codex, OpenCode, and Grok Build | `Python` | ★ 3 |
-| [**najeon**](https://github.com/bunnyloop7/najeon) | Korean mother-of-pearl lacquerware (나전칠기) WebGL2 text & button agent skill | `HTML` | ★ 1 |
-<!-- FEATURED-PROJECTS:END -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/github-contribution-grid-snake-dark.svg" />
+  </picture>
+</p>
 
 ## 🧰 Tech Stack
 
