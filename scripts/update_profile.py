@@ -155,7 +155,7 @@ class GitHubClient:
         repos.sort(key=lambda r: (-int(r.get("stargazers_count", 0)), r.get("name", "").lower()))
         return repos
 
-    def get_repo_stargazer_timestamps(self, owner: str, repo_name: str) -> list[datetime]:
+    def get_repo_stargazer_timestamps(self, owner: str, repo_name: str) -> list[datetime] | None:
         if self.token:
             try:
                 timestamps: list[datetime] = []
@@ -179,7 +179,7 @@ class GitHubClient:
                     data = self.graphql(query, {"owner": owner, "name": repo_name, "cursor": cursor})
                     repo_node = data.get("repository")
                     if not repo_node:
-                        break
+                        return None
                     sg = repo_node["stargazers"]
                     for edge in sg.get("edges", []):
                         starred_at = edge.get("starredAt")
@@ -193,23 +193,28 @@ class GitHubClient:
             except Exception:
                 pass
 
-        timestamps = []
-        page = 1
-        while True:
-            batch = self.get_json(
-                f"/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(repo_name)}/stargazers?per_page=100&page={page}",
-                accept="application/vnd.github.star+json",
-            )
-            if not batch:
-                break
-            for item in batch:
-                starred_at = item.get("starred_at")
-                if starred_at:
-                    timestamps.append(parse_iso_utc(starred_at))
-            if len(batch) < 100:
-                break
-            page += 1
-        return timestamps
+        try:
+            timestamps = []
+            page = 1
+            while True:
+                batch = self.get_json(
+                    f"/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(repo_name)}/stargazers?per_page=100&page={page}",
+                    accept="application/vnd.github.star+json",
+                )
+                if not batch:
+                    break
+                for item in batch:
+                    starred_at = item.get("starred_at")
+                    if starred_at:
+                        timestamps.append(parse_iso_utc(starred_at))
+                if len(batch) < 100:
+                    break
+                page += 1
+            return timestamps
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403):
+                return None
+            raise
 
     def get_external_prs(self, username: str) -> dict[str, Any]:
         merged_q = urllib.parse.quote(f"is:pr is:merged is:public author:{username} -user:{username}")
@@ -724,13 +729,77 @@ def build_featured_projects_md(public_repos: list[dict[str, Any]], limit: int = 
     return "\n".join(lines)
 
 
-def run(username: str, output_dir: Path, readme_path: Path, token: str | None = None) -> dict[str, Any]:
+def load_and_update_star_ledger(
+    ledger_path: Path,
+    *,
+    total_stars: int,
+    public_repos: list[dict[str, Any]],
+    earliest_repo_created: datetime | None,
+    now_utc: datetime,
+) -> list[tuple[datetime, int]]:
+    history: list[dict[str, Any]] = []
+    if ledger_path.exists():
+        raw = json.loads(ledger_path.read_text(encoding="utf-8"))
+        history = list(raw.get("history", []))
+
+    repo_counts = {
+        str(r.get("name", "")): int(r.get("stargazers_count", 0))
+        for r in public_repos
+        if r.get("name")
+    }
+
+    changed = False
+    if not history:
+        start_dt = earliest_repo_created or (now_utc - timedelta(days=7))
+        if start_dt < now_utc and total_stars > 0:
+            history.append({"date": start_dt.strftime("%Y-%m-%dT%H:%M:%SZ"), "total_stars": 0, "repos": {}})
+        history.append(
+            {
+                "date": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "total_stars": total_stars,
+                "repos": repo_counts,
+            }
+        )
+        changed = True
+    else:
+        last_entry = history[-1]
+        if int(last_entry.get("total_stars", -1)) != total_stars or last_entry.get("repos") != repo_counts:
+            history.append(
+                {
+                    "date": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "total_stars": total_stars,
+                    "repos": repo_counts,
+                }
+            )
+            changed = True
+
+    if changed:
+        ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        ledger_path.write_text(json.dumps({"history": history}, indent=2) + "\n", encoding="utf-8")
+
+    series = [(parse_iso_utc(item["date"]), int(item["total_stars"])) for item in history]
+    series.sort(key=lambda pt: pt[0])
+    if series and series[-1][0] < now_utc:
+        series.append((now_utc, total_stars))
+    return series
+
+
+def run(
+    username: str,
+    output_dir: Path,
+    readme_path: Path,
+    ledger_path: Path | None = None,
+    token: str | None = None,
+) -> dict[str, Any]:
     client = GitHubClient(token=token)
     now_utc = datetime.now(timezone.utc)
+    if ledger_path is None:
+        ledger_path = readme_path.parent / "data" / "star-history.json"
 
     public_repos = client.get_public_source_repos(username)
     star_events: list[datetime] = []
     earliest_created: datetime | None = None
+    exact_stars_ok = True
 
     for repo in public_repos:
         created_raw = repo.get("created_at")
@@ -738,11 +807,24 @@ def run(username: str, output_dir: Path, readme_path: Path, token: str | None = 
             created_dt = parse_iso_utc(created_raw)
             if earliest_created is None or created_dt < earliest_created:
                 earliest_created = created_dt
-        if int(repo.get("stargazers_count", 0)) > 0:
-            star_events.extend(client.get_repo_stargazer_timestamps(username, repo["name"]))
+        if int(repo.get("stargazers_count", 0)) > 0 and exact_stars_ok:
+            events = client.get_repo_stargazer_timestamps(username, repo["name"])
+            if events is None:
+                exact_stars_ok = False
+            else:
+                star_events.extend(events)
 
     total_stars = sum(int(r.get("stargazers_count", 0)) for r in public_repos)
-    star_series = build_cumulative_star_series(star_events, earliest_created, now_utc)
+    if exact_stars_ok and (len(star_events) == total_stars):
+        star_series = build_cumulative_star_series(star_events, earliest_created, now_utc)
+    else:
+        star_series = load_and_update_star_ledger(
+            ledger_path,
+            total_stars=total_stars,
+            public_repos=public_repos,
+            earliest_repo_created=earliest_created,
+            now_utc=now_utc,
+        )
 
     ext_prs = client.get_external_prs(username)
     contributions_1y = client.get_total_contributions_1y(username)

@@ -140,6 +140,54 @@ class TestUpdateProfile(unittest.TestCase):
         self.assertIn("Authorization", calls[0])
         self.assertNotIn("Authorization", calls[1])
 
+    def test_star_ledger_fallback_preserves_history_and_appends_on_change(self) -> None:
+        import json
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp) / "star-history.json"
+            ledger.write_text(
+                json.dumps(
+                    {
+                        "history": [
+                            {"date": "2026-12-04T08:44:40Z", "total_stars": 1, "repos": {"giterview": 1}},
+                            {"date": "2026-12-11T14:39:40Z", "total_stars": 4, "repos": {"giterview": 3, "najeon": 1}},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            now = datetime(2026, 12, 12, 12, 0, tzinfo=timezone.utc)
+            # Same star count: should NOT append duplicate history entry
+            series_same = up.load_and_update_star_ledger(
+                ledger,
+                total_stars=4,
+                public_repos=[
+                    {"name": "giterview", "stargazers_count": 3},
+                    {"name": "najeon", "stargazers_count": 1},
+                ],
+                earliest_repo_created=None,
+                now_utc=now,
+            )
+            self.assertEqual(len(json.loads(ledger.read_text(encoding="utf-8"))["history"]), 2)
+            self.assertEqual(series_same[-1], (now, 4))
+
+            # New star added: should append new snapshot
+            series_grown = up.load_and_update_star_ledger(
+                ledger,
+                total_stars=5,
+                public_repos=[
+                    {"name": "giterview", "stargazers_count": 4},
+                    {"name": "najeon", "stargazers_count": 1},
+                ],
+                earliest_repo_created=None,
+                now_utc=now,
+            )
+            saved = json.loads(ledger.read_text(encoding="utf-8"))["history"]
+            self.assertEqual(len(saved), 3)
+            self.assertEqual(saved[-1]["total_stars"], 5)
+            self.assertEqual(series_grown[-1], (now, 5))
+
 
 if __name__ == "__main__":
     unittest.main()

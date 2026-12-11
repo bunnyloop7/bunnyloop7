@@ -1,0 +1,41 @@
+{
+  "history": [
+    {
+      "date": "2026-12-04T08:36:34Z",
+      "total_stars": 0,
+      "repos": {
+        "giterview": 0
+      }
+    },
+    {
+      "date": "2026-12-04T08:44:40Z",
+      "total_stars": 1,
+      "repos": {
+        "giterview": 1
+      }
+    },
+    {
+      "date": "2026-12-06T07:50:01Z",
+      "total_stars": 2,
+      "repos": {
+        "giterview": 2
+      }
+    },
+    {
+      "date": "2026-12-11T12:57:11Z",
+      "total_stars": 3,
+      "repos": {
+        "giterview": 2,
+        "najeon": 1
+      }
+    },
+    {
+      "date": "2026-12-11T14:39:40Z",
+      "total_stars": 4,
+      "repos": {
+        "giterview": 3,
+        "najeon": 1
+      }
+    }
+  ]
+}
