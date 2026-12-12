@@ -8,8 +8,8 @@
 <p align="center">
   <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-11-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 11" /></a>
   <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-5-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 5" /></a>
-  <a href="https://github.com/bunnyloop7?tab=repositories"><img src="https://img.shields.io/badge/Public_Stars-4-d29922?style=for-the-badge" alt="Public Stars: 4" /></a>
-  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C866-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,866" /></a>
+  <a href="https://github.com/bunnyloop7?tab=repositories"><img src="https://img.shields.io/badge/Public_Stars-7-d29922?style=for-the-badge" alt="Public Stars: 7" /></a>
+  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C884-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,884" /></a>
 </p>
 <!-- KPI-BADGES:END -->
 
@@ -20,7 +20,7 @@
 <!-- FEATURED-PROJECTS:START -->
 | Project | Description | Language | Stars |
 | :--- | :--- | :---: | :---: |
-| [**giterview**](https://github.com/bunnyloop7/giterview) | Cross-agent repository architecture Q&A & interview skill for Antigravity, Claude Code, Codex, OpenCode, and Grok Build | `Python` | ★ 3 |
+| [**giterview**](https://github.com/bunnyloop7/giterview) | Cross-agent repository architecture Q&A & interview skill for Antigravity, Claude Code, Codex, OpenCode, and Grok Build | `Python` | ★ 6 |
 | [**najeon**](https://github.com/bunnyloop7/najeon) | Korean mother-of-pearl lacquerware (나전칠기) WebGL2 text & button agent skill | `HTML` | ★ 1 |
 <!-- FEATURED-PROJECTS:END -->
 
