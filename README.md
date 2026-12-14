@@ -6,10 +6,10 @@
 
 <!-- KPI-BADGES:START -->
 <p align="center">
-  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-11-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 11" /></a>
-  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-5-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 5" /></a>
+  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-15-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 15" /></a>
+  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-8-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 8" /></a>
   <a href="https://github.com/bunnyloop7?tab=repositories"><img src="https://img.shields.io/badge/Public_Stars-7-d29922?style=for-the-badge" alt="Public Stars: 7" /></a>
-  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C886-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,886" /></a>
+  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C895-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,895" /></a>
 </p>
 <!-- KPI-BADGES:END -->
 
@@ -50,16 +50,16 @@
 <!-- RECENT-PRS:START -->
 | Repository | Pull Request | Merged |
 | :--- | :--- | :---: |
+| [`spark-arena/sparkrun`](https://github.com/spark-arena/sparkrun) | [fix(proxy): rotate gateway and autodiscover logs before truncating (#353)](https://github.com/spark-arena/sparkrun/pull/353) | `2026-12-13` |
+| [`MarketSquare/robotframework-browser`](https://github.com/MarketSquare/robotframework-browser) | [fix: require visibility before waiting for stable element state (#5720)](https://github.com/MarketSquare/robotframework-browser/pull/5720) | `2026-12-13` |
+| [`tekumara/fakesnow`](https://github.com/tekumara/fakesnow) | [fix: preserve duplicate column values in tuple cursor fetches (#539)](https://github.com/tekumara/fakesnow/pull/539) | `2026-12-13` |
+| [`slidevjs/slidev`](https://github.com/slidevjs/slidev) | [fix(parser): close a fenced block when the closing fence is indented differently (#2897)](https://github.com/slidevjs/slidev/pull/2897) | `2026-12-13` |
 | [`tekumara/fakesnow`](https://github.com/tekumara/fakesnow) | [fix: escape quoted file format, schema and database names in file format SQL (#527)](https://github.com/tekumara/fakesnow/pull/527) | `2026-12-11` |
 | [`tox-dev/tox`](https://github.com/tox-dev/tox) | [fix: reject -m and -f with legacy --devenv (#4591)](https://github.com/tox-dev/tox/pull/4591) | `2026-12-10` |
 | [`defenseunicorns/pepr`](https://github.com/defenseunicorns/pepr) | [fix: scope webhook chart value replacements to their YAML keys (#3506)](https://github.com/defenseunicorns/pepr/pull/3506) | `2026-12-09` |
 | [`tox-dev/tox`](https://github.com/tox-dev/tox) | [🐛 fix(config): reject a command that is only an exit-code prefix (#4584)](https://github.com/tox-dev/tox/pull/4584) | `2026-12-09` |
-| [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) | [perf(cli): index craft tracks by frame to avoid quadratic scans (#9217)](https://github.com/heygen-com/hyperframes/pull/9217) | `2026-12-06` |
-| [`tox-dev/tox`](https://github.com/tox-dev/tox) | [Fix TOML single Command validation to require a list of strings (#4559)](https://github.com/tox-dev/tox/pull/4559) | `2026-12-05` |
-| [`tox-dev/tox`](https://github.com/tox-dev/tox) | [🐛 fix(toml): reject a product exclude that is not a list of strings (#4548)](https://github.com/tox-dev/tox/pull/4548) | `2026-12-04` |
-| [`marimo-team/marimo`](https://github.com/marimo-team/marimo) | [docs: use correct brace escaping syntax in SQL FAQ (#12174)](https://github.com/marimo-team/marimo/pull/12174) | `2026-12-02` |
 
-<p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 11 merged external PRs →</a></p>
+<p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 15 merged external PRs →</a></p>
 <!-- RECENT-PRS:END -->
 
 ## 🐍 Contribution Graph
