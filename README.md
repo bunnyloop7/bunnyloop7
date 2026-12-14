@@ -86,5 +86,14 @@
 ---
 
 <p align="center">
+  If any of my work saved you some time, you're always welcome to buy me a coffee.<br />
+  No pressure at all — a ⭐ or a kind word means just as much. Thank you!
+</p>
+
+<p align="center">
+  <a href="https://buymeacoffee.com/bunnyloop"><img src="https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" /></a>
+</p>
+
+<p align="center">
   <sub>Auto-updated every 6 hours via GitHub Actions</sub>
 </p>
