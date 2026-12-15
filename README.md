@@ -6,10 +6,10 @@
 
 <!-- KPI-BADGES:START -->
 <p align="center">
-  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-15-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 15" /></a>
+  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-16-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 16" /></a>
   <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-8-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 8" /></a>
   <a href="https://github.com/bunnyloop7?tab=repositories"><img src="https://img.shields.io/badge/Public_Stars-7-d29922?style=for-the-badge" alt="Public Stars: 7" /></a>
-  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C895-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,895" /></a>
+  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C900-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,900" /></a>
 </p>
 <!-- KPI-BADGES:END -->
 
@@ -50,6 +50,7 @@
 <!-- RECENT-PRS:START -->
 | Repository | Pull Request | Merged |
 | :--- | :--- | :---: |
+| [`defenseunicorns/pepr`](https://github.com/defenseunicorns/pepr) | [feat: warn when mutating name filter skips generateName CREATE (#3513)](https://github.com/defenseunicorns/pepr/pull/3513) | `2026-12-14` |
 | [`spark-arena/sparkrun`](https://github.com/spark-arena/sparkrun) | [fix(proxy): rotate gateway and autodiscover logs before truncating (#353)](https://github.com/spark-arena/sparkrun/pull/353) | `2026-12-13` |
 | [`MarketSquare/robotframework-browser`](https://github.com/MarketSquare/robotframework-browser) | [fix: require visibility before waiting for stable element state (#5720)](https://github.com/MarketSquare/robotframework-browser/pull/5720) | `2026-12-13` |
 | [`tekumara/fakesnow`](https://github.com/tekumara/fakesnow) | [fix: preserve duplicate column values in tuple cursor fetches (#539)](https://github.com/tekumara/fakesnow/pull/539) | `2026-12-13` |
@@ -57,9 +58,8 @@
 | [`tekumara/fakesnow`](https://github.com/tekumara/fakesnow) | [fix: escape quoted file format, schema and database names in file format SQL (#527)](https://github.com/tekumara/fakesnow/pull/527) | `2026-12-11` |
 | [`tox-dev/tox`](https://github.com/tox-dev/tox) | [fix: reject -m and -f with legacy --devenv (#4591)](https://github.com/tox-dev/tox/pull/4591) | `2026-12-10` |
 | [`defenseunicorns/pepr`](https://github.com/defenseunicorns/pepr) | [fix: scope webhook chart value replacements to their YAML keys (#3506)](https://github.com/defenseunicorns/pepr/pull/3506) | `2026-12-09` |
-| [`tox-dev/tox`](https://github.com/tox-dev/tox) | [🐛 fix(config): reject a command that is only an exit-code prefix (#4584)](https://github.com/tox-dev/tox/pull/4584) | `2026-12-09` |
 
-<p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 15 merged external PRs →</a></p>
+<p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 16 merged external PRs →</a></p>
 <!-- RECENT-PRS:END -->
 
 ## 🐍 Contribution Graph
