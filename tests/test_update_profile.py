@@ -207,6 +207,23 @@ class TestUpdateProfile(unittest.TestCase):
         self.assertIn("xkcdify_dark", svg)
         self.assertIn("feDisplacementMap", svg)
 
+    def test_featured_projects_pinned_order(self) -> None:
+        repos = [
+            {"name": "giterview", "stargazers_count": 6, "html_url": "u/g"},
+            {"name": "najeon", "stargazers_count": 1, "html_url": "u/n"},
+            {"name": "prompt-sharpen", "stargazers_count": 1, "html_url": "u/p"},
+            {"name": "zeta", "stargazers_count": 0, "html_url": "u/z"},
+        ]
+        names = [r["name"] for r in up.order_featured_repos(repos, ("giterview", "Prompt-Sharpen", "missing"))]
+        self.assertEqual(names, ["giterview", "prompt-sharpen", "najeon", "zeta"])
+        self.assertEqual([r["name"] for r in up.order_featured_repos(repos, ())], [r["name"] for r in repos])
+
+        md = up.build_featured_projects_md(repos, limit=3, pinned=("giterview", "prompt-sharpen"))
+        rows = [line for line in md.splitlines() if line.startswith("| [**")]
+        self.assertEqual(len(rows), 3)
+        self.assertIn("prompt-sharpen", rows[1])
+        self.assertIn("najeon", rows[2])
+
 
 if __name__ == "__main__":
     unittest.main()

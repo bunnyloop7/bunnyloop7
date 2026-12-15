@@ -794,7 +794,22 @@ def build_recent_prs_md(
     return "\n".join(lines)
 
 
-def build_featured_projects_md(public_repos: list[dict[str, Any]], limit: int = 6) -> str:
+# Featured Projects lists these repos first, in this order; the rest follow by stars.
+FEATURED_PINNED: tuple[str, ...] = ("giterview", "prompt-sharpen")
+
+
+def order_featured_repos(
+    public_repos: list[dict[str, Any]], pinned: tuple[str, ...] = FEATURED_PINNED
+) -> list[dict[str, Any]]:
+    by_name = {str(r.get("name", "")).lower(): r for r in public_repos}
+    head = [by_name[n.lower()] for n in pinned if n.lower() in by_name]
+    pinned_names = {str(r.get("name", "")).lower() for r in head}
+    return head + [r for r in public_repos if str(r.get("name", "")).lower() not in pinned_names]
+
+
+def build_featured_projects_md(
+    public_repos: list[dict[str, Any]], limit: int = 6, pinned: tuple[str, ...] = FEATURED_PINNED
+) -> str:
     if not public_repos:
         return "_No public projects yet._"
 
@@ -802,7 +817,7 @@ def build_featured_projects_md(public_repos: list[dict[str, Any]], limit: int = 
         "| Project | Description | Language | Stars |",
         "| :--- | :--- | :---: | :---: |",
     ]
-    for repo in public_repos[:limit]:
+    for repo in order_featured_repos(public_repos, pinned)[:limit]:
         name = escape_md_cell(str(repo.get("name", "")))
         url = str(repo.get("html_url", ""))
         desc = escape_md_cell(truncate(str(repo.get("description") or "—"), 140))
