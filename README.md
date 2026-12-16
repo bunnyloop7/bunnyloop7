@@ -6,10 +6,10 @@
 
 <!-- KPI-BADGES:START -->
 <p align="center">
-  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-18-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 18" /></a>
+  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-19-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 19" /></a>
   <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-9-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 9" /></a>
   <a href="https://github.com/bunnyloop7?tab=repositories"><img src="https://img.shields.io/badge/Public_Stars-8-d29922?style=for-the-badge" alt="Public Stars: 8" /></a>
-  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C903-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,903" /></a>
+  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C908-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,908" /></a>
 </p>
 <!-- KPI-BADGES:END -->
 
@@ -51,6 +51,7 @@
 <!-- RECENT-PRS:START -->
 | Repository | Pull Request | Merged |
 | :--- | :--- | :---: |
+| [`defenseunicorns/pepr`](https://github.com/defenseunicorns/pepr) | [fix: validate --registry-info format before building the controller image (#3511)](https://github.com/defenseunicorns/pepr/pull/3511) | `2026-12-15` |
 | [`tekumara/fakesnow`](https://github.com/tekumara/fakesnow) | [feat: filter SHOW SCHEMAS results by LIKE pattern (#541)](https://github.com/tekumara/fakesnow/pull/541) | `2026-12-15` |
 | [`xuanyustudio/LocalMiniDrama`](https://github.com/xuanyustudio/LocalMiniDrama) | [fix: fetch external reference images in Gemini video API under localhost files_base_url (#100)](https://github.com/xuanyustudio/LocalMiniDrama/pull/100) | `2026-12-15` |
 | [`defenseunicorns/pepr`](https://github.com/defenseunicorns/pepr) | [feat: warn when mutating name filter skips generateName CREATE (#3513)](https://github.com/defenseunicorns/pepr/pull/3513) | `2026-12-14` |
@@ -58,9 +59,8 @@
 | [`MarketSquare/robotframework-browser`](https://github.com/MarketSquare/robotframework-browser) | [fix: require visibility before waiting for stable element state (#5720)](https://github.com/MarketSquare/robotframework-browser/pull/5720) | `2026-12-13` |
 | [`tekumara/fakesnow`](https://github.com/tekumara/fakesnow) | [fix: preserve duplicate column values in tuple cursor fetches (#539)](https://github.com/tekumara/fakesnow/pull/539) | `2026-12-13` |
 | [`slidevjs/slidev`](https://github.com/slidevjs/slidev) | [fix(parser): close a fenced block when the closing fence is indented differently (#2897)](https://github.com/slidevjs/slidev/pull/2897) | `2026-12-13` |
-| [`tekumara/fakesnow`](https://github.com/tekumara/fakesnow) | [fix: escape quoted file format, schema and database names in file format SQL (#527)](https://github.com/tekumara/fakesnow/pull/527) | `2026-12-11` |
 
-<p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 18 merged external PRs →</a></p>
+<p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 19 merged external PRs →</a></p>
 <!-- RECENT-PRS:END -->
 
 ## 🐍 Contribution Graph
