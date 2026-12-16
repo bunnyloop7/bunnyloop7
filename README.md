@@ -21,6 +21,7 @@
 | Project | Description | Language | Stars |
 | :--- | :--- | :---: | :---: |
 | [**giterview**](https://github.com/bunnyloop7/giterview) | Cross-agent repository architecture Q&A & interview skill for Antigravity, Claude Code, Codex, OpenCode, and Grok Build | `Python` | ★ 6 |
+| [**draw2prompt**](https://github.com/bunnyloop7/draw2prompt) | Lightweight cross-platform visual annotation to AI prompt & coding agent instruction tool (Tauri v2) | `TypeScript` | ★ 1 |
 | [**prompt-sharpen**](https://github.com/bunnyloop7/prompt-sharpen) | Rewrite vague requests into precise expert terms, show the rewrite first, then proceed (Korean, English, Japanese, Chinese) | `PowerShell` | ★ 1 |
 | [**najeon**](https://github.com/bunnyloop7/najeon) | Korean mother-of-pearl lacquerware (나전칠기) WebGL2 text & button agent skill | `HTML` | ★ 1 |
 <!-- FEATURED-PROJECTS:END -->

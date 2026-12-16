@@ -795,7 +795,7 @@ def build_recent_prs_md(
 
 
 # Featured Projects lists these repos first, in this order; the rest follow by stars.
-FEATURED_PINNED: tuple[str, ...] = ("giterview", "prompt-sharpen")
+FEATURED_PINNED: tuple[str, ...] = ("giterview", "draw2prompt", "prompt-sharpen")
 
 
 def order_featured_repos(
