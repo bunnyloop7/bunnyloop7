@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="435" height="260" viewBox="0 0 435 260" role="img" aria-label="External Open-Source PRs: 19 merged across 9 repositories">
+  <defs>
+    <style>
+      .f { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="434" height="259" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Header -->
+  <g transform="translate(20, 20)">
+    <rect x="0" y="0" width="24" height="24" rx="6" fill="#fbefff"/>
+    <path d="M9.45 7.45a1.5 1.5 0 1 1-2.9 0 1.5 1.5 0 0 1 2.9 0Zm0 9.1a1.5 1.5 0 1 1-2.9 0 1.5 1.5 0 0 1 2.9 0Zm7.1 0a1.5 1.5 0 1 1-2.9 0 1.5 1.5 0 0 1 2.9 0ZM8 9v6m0-6c0 2.6 2 3.2 4.2 3.2h1.4c1 0 1.5.5 1.5 1.5v1.3" fill="none" stroke="#8250df" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="33" y="16" class="f" fill="#1f2328" font-size="14" font-weight="700">External OSS PRs</text>
+    <rect x="319" y="3" width="76" height="18" rx="9" fill="#fbefff"/>
+    <text x="357" y="15.5" text-anchor="middle" class="f" fill="#8250df" font-size="10" font-weight="600">AUTO-SYNC</text>
+  </g>
+
+  <!-- Hero KPI Row -->
+  <g transform="translate(20, 58)">
+    <rect x="0" y="0" width="124" height="58" rx="8" fill="#f6f8fa" stroke="#eaeef2"/>
+    <text x="12" y="29" class="f" fill="#8250df" font-size="26" font-weight="800">19</text>
+    <text x="12" y="47" class="f" fill="#656d76" font-size="11" font-weight="500">Merged PRs</text>
+
+    <rect x="134" y="0" width="80" height="58" rx="8" fill="#f6f8fa" stroke="#eaeef2"/>
+    <text x="145" y="29" class="f" fill="#0969da" font-size="20" font-weight="700">9</text>
+    <text x="145" y="47" class="f" fill="#656d76" font-size="10.5" font-weight="500">Ext. Repos</text>
+
+    <rect x="224" y="0" width="76" height="58" rx="8" fill="#f6f8fa" stroke="#eaeef2"/>
+    <text x="235" y="29" class="f" fill="#1a7f37" font-size="20" font-weight="700">12</text>
+    <text x="235" y="47" class="f" fill="#656d76" font-size="10.5" font-weight="500">Open PRs</text>
+
+    <rect x="310" y="0" width="85" height="58" rx="8" fill="#f6f8fa" stroke="#eaeef2"/>
+    <text x="321" y="29" class="f" fill="#1f2328" font-size="18" font-weight="700">1,944</text>
+    <text x="321" y="47" class="f" fill="#656d76" font-size="10.5" font-weight="500">1Y Contribs</text>
+  </g>
+
+  <!-- Breakdown Section -->
+  <text x="20" y="133" class="f" fill="#656d76" font-size="10.5" font-weight="600" letter-spacing="0.4">MERGED BY REPOSITORY</text>
+  <line x1="20" y1="138" x2="415" y2="138" stroke="#eaeef2" stroke-width="1"/>
+  <text x="20" y="155" fill="#1f2328" font-size="11.5" font-weight="500" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">tox-dev/tox</text><rect x="188" y="146" width="192" height="8" rx="4" fill="#eaeef2"/><rect x="188" y="146" width="154" height="8" rx="4" fill="#8250df"/><text x="415" y="155" text-anchor="end" fill="#1f2328" font-size="11.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">4</text><text x="20" y="176" fill="#1f2328" font-size="11.5" font-weight="500" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">marimo-team/marimo</text><rect x="188" y="167" width="192" height="8" rx="4" fill="#eaeef2"/><rect x="188" y="167" width="154" height="8" rx="4" fill="#8250df"/><text x="415" y="176" text-anchor="end" fill="#1f2328" font-size="11.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">4</text><text x="20" y="197" fill="#1f2328" font-size="11.5" font-weight="500" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">defenseunicorns/pepr</text><rect x="188" y="188" width="192" height="8" rx="4" fill="#eaeef2"/><rect x="188" y="188" width="115" height="8" rx="4" fill="#8250df"/><text x="415" y="197" text-anchor="end" fill="#1f2328" font-size="11.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">3</text><text x="20" y="218" fill="#1f2328" font-size="11.5" font-weight="500" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">tekumara/fakesnow</text><rect x="188" y="209" width="192" height="8" rx="4" fill="#eaeef2"/><rect x="188" y="209" width="115" height="8" rx="4" fill="#8250df"/><text x="415" y="218" text-anchor="end" fill="#1f2328" font-size="11.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">3</text><text x="20" y="239" fill="#656d76" font-size="11.5" font-weight="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">+5 other repos</text><rect x="188" y="230" width="192" height="8" rx="4" fill="#eaeef2"/><rect x="188" y="230" width="192" height="8" rx="4" fill="#656d76"/><text x="415" y="239" text-anchor="end" fill="#1f2328" font-size="11.5" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">5</text>
+</svg>

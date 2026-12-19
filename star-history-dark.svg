@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="435" height="260" viewBox="0 0 435 260" role="img" aria-label="Star History: 9 total stars across 4 public repositories">
+  <defs>
+    <style>
+      .f { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .xkcd { font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', 'Bradley Hand', cursive, sans-serif; }
+    </style>
+    <filter id="xkcdify_dark" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="starArea_dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3b341" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#e3b341" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="434" height="259" rx="12" fill="#0d1117" stroke="#30363d"/>
+
+  <!-- Header -->
+  <g transform="translate(20, 20)">
+    <rect x="0" y="0" width="24" height="24" rx="6" fill="#342a12"/>
+    <path d="M12 5.4l1.95 3.95 4.35.63-3.15 3.07.74 4.34L12 15.34l-3.89 2.05.74-4.34L5.7 9.98l4.35-.63L12 5.4z" fill="#e3b341"/>
+    <text x="33" y="13" class="f" fill="#e6edf3" font-size="14" font-weight="700">Star History</text>
+    <text x="33" y="27" class="f" fill="#8b949e" font-size="10.5">Cumulative stars across 4 public repos</text>
+
+    <rect x="332" y="1" width="63" height="24" rx="8" fill="#342a12"/>
+    <text x="363.5" y="17.5" text-anchor="middle" class="f" fill="#e3b341" font-size="13" font-weight="800">★ 9</text>
+  </g>
+
+  <!-- Hand-drawn XKCD-style Chart -->
+  <g filter="url(#xkcdify_dark)">
+    <line x1="42.0" y1="198.0" x2="46.0" y2="198.0" stroke="#8b949e" stroke-width="1.6" stroke-linecap="round"/><line x1="46.0" y1="133.0" x2="411.0" y2="133.0" stroke="#21262d" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="42.0" y1="133.0" x2="46.0" y2="133.0" stroke="#8b949e" stroke-width="1.6" stroke-linecap="round"/><line x1="46.0" y1="68.0" x2="411.0" y2="68.0" stroke="#21262d" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="42.0" y1="68.0" x2="46.0" y2="68.0" stroke="#8b949e" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 46.1 185.0 C 61.9 180.7, 77.7 174.4, 93.5 172.0 C 136.0 165.5, 178.5 171.2, 221.0 146.0 C 228.8 141.3, 236.7 110.8, 244.6 107.0 C 268.9 95.2, 293.2 99.5, 317.5 94.0 C 324.0 92.5, 330.5 81.0, 336.9 81.0 C 361.6 81.0, 386.3 81.0, 411.0 81.0 L 411.0 198.0 L 46.1 198.0 Z" fill="url(#starArea_dark)"/>
+    <path d="M 46.0 64.0 L 46.0 198.0 L 415.0 198.0" fill="none" stroke="#8b949e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="46.0" y1="198.0" x2="46.0" y2="202.0" stroke="#8b949e" stroke-width="1.6" stroke-linecap="round"/><line x1="228.5" y1="198.0" x2="228.5" y2="202.0" stroke="#8b949e" stroke-width="1.6" stroke-linecap="round"/><line x1="411.0" y1="198.0" x2="411.0" y2="202.0" stroke="#8b949e" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 46.1 185.0 C 61.9 180.7, 77.7 174.4, 93.5 172.0 C 136.0 165.5, 178.5 171.2, 221.0 146.0 C 228.8 141.3, 236.7 110.8, 244.6 107.0 C 268.9 95.2, 293.2 99.5, 317.5 94.0 C 324.0 92.5, 330.5 81.0, 336.9 81.0 C 361.6 81.0, 386.3 81.0, 411.0 81.0" fill="none" stroke="#e3b341" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="46.1" cy="185.0" r="3.4" fill="#0d1117" stroke="#e3b341" stroke-width="2.2"/><circle cx="93.5" cy="172.0" r="3.4" fill="#0d1117" stroke="#e3b341" stroke-width="2.2"/><circle cx="221.0" cy="146.0" r="3.4" fill="#0d1117" stroke="#e3b341" stroke-width="2.2"/><circle cx="244.6" cy="107.0" r="3.4" fill="#0d1117" stroke="#e3b341" stroke-width="2.2"/><circle cx="317.5" cy="94.0" r="3.4" fill="#0d1117" stroke="#e3b341" stroke-width="2.2"/><circle cx="336.9" cy="81.0" r="3.4" fill="#0d1117" stroke="#e3b341" stroke-width="2.2"/><circle cx="411.0" cy="81.0" r="3.4" fill="#0d1117" stroke="#e3b341" stroke-width="2.2"/><circle cx="411.0" cy="81.0" r="5.8" fill="#e3b341" opacity="0.22"/><circle cx="411.0" cy="81.0" r="3.5" fill="#e3b341"/>
+  </g>
+  <g>
+    <text x="37.0" y="201.5" text-anchor="end" class="xkcd" fill="#8b949e" font-size="10.5">0</text><text x="37.0" y="136.5" text-anchor="end" class="xkcd" fill="#8b949e" font-size="10.5">5</text><text x="37.0" y="71.5" text-anchor="end" class="xkcd" fill="#8b949e" font-size="10.5">10</text>
+    <text x="46.0" y="215.0" text-anchor="start" class="xkcd" fill="#8b949e" font-size="10.5">Dec 04</text><text x="228.5" y="215.0" text-anchor="middle" class="xkcd" fill="#8b949e" font-size="10.5">Dec 11</text><text x="411.0" y="215.0" text-anchor="end" class="xkcd" fill="#8b949e" font-size="10.5">Dec 19</text>
+  </g>
+
+  <!-- Footer Legend -->
+  <line x1="20" y1="227" x2="415" y2="227" stroke="#21262d" stroke-width="1"/>
+  <text x="20" y="245" class="f" fill="#8b949e" font-size="11" font-weight="500">giterview ★ 6  ·  draw2prompt ★ 1  ·  najeon ★ 1  ·  +1 more</text>
+</svg>
