@@ -9,7 +9,7 @@
   <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-19-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 19" /></a>
   <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-9-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 9" /></a>
   <a href="https://github.com/bunnyloop7?tab=repositories"><img src="https://img.shields.io/badge/Public_Stars-10-d29922?style=for-the-badge" alt="Public Stars: 10" /></a>
-  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C982-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,982" /></a>
+  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C983-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,983" /></a>
 </p>
 <!-- KPI-BADGES:END -->
 
