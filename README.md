@@ -6,10 +6,10 @@
 
 <!-- KPI-BADGES:START -->
 <p align="center">
-  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-19-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 19" /></a>
-  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-9-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 9" /></a>
+  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-21-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 21" /></a>
+  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-11-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 11" /></a>
   <a href="https://github.com/bunnyloop7?tab=repositories"><img src="https://img.shields.io/badge/Public_Stars-10-d29922?style=for-the-badge" alt="Public Stars: 10" /></a>
-  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-1%2C983-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 1,983" /></a>
+  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-2%2C031-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 2,031" /></a>
 </p>
 <!-- KPI-BADGES:END -->
 
@@ -25,6 +25,7 @@
 | [**prompt-sharpen**](https://github.com/bunnyloop7/prompt-sharpen) | Rewrite vague requests into precise expert terms, show the rewrite first, then proceed (Korean, English, Japanese, Chinese) | `PowerShell` | ★ 1 |
 | [**najeon**](https://github.com/bunnyloop7/najeon) | Korean mother-of-pearl lacquerware (나전칠기) WebGL2 text & button agent skill | `HTML` | ★ 1 |
 | [**ask2clip**](https://github.com/bunnyloop7/ask2clip) | Lightweight desktop app to cut and combine segments from online videos with a global hotkey or natural-language requests (design phase). | `—` | ★ 0 |
+| [**MacBatteryGuard**](https://github.com/bunnyloop7/MacBatteryGuard) | Native macOS menu bar app for Apple Silicon battery longevity (Auto-Optimal 70-80% Sailing, Thermal Guard, Calibration) + Coding Agent Slee… | `Swift` | ★ 0 |
 <!-- FEATURED-PROJECTS:END -->
 
 ## 📊 Open-Source Impact & Star History
@@ -38,7 +39,7 @@
       <img alt="External Open-Source PRs Counter" src="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/external-prs-dark.svg" width="49%" />
     </picture>
   </a>
-  <a href="https://star-history.com/#bunnyloop7/giterview&bunnyloop7/draw2prompt&bunnyloop7/najeon&bunnyloop7/prompt-sharpen&bunnyloop7/ask2clip&Date">
+  <a href="https://star-history.com/#bunnyloop7/giterview&bunnyloop7/draw2prompt&bunnyloop7/najeon&bunnyloop7/prompt-sharpen&bunnyloop7/ask2clip&bunnyloop7/MacBatteryGuard&Date">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/star-history-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/star-history-light.svg" />
@@ -53,16 +54,16 @@
 <!-- RECENT-PRS:START -->
 | Repository | Pull Request | Merged |
 | :--- | :--- | :---: |
+| [`stenciljs/core`](https://github.com/stenciljs/core) | [fix(build): rebuild when component docs change in watch mode with --docs (#7082)](https://github.com/stenciljs/core/pull/7082) | `2026-12-21` |
+| [`reubano/csv2ofx`](https://github.com/reubano/csv2ofx) | [Emit CREDITCARDMSGSRSV1 for CREDITLINE OFX statements (#170)](https://github.com/reubano/csv2ofx/pull/170) | `2026-12-21` |
 | [`defenseunicorns/pepr`](https://github.com/defenseunicorns/pepr) | [fix: validate --registry-info format before building the controller image (#3511)](https://github.com/defenseunicorns/pepr/pull/3511) | `2026-12-15` |
 | [`tekumara/fakesnow`](https://github.com/tekumara/fakesnow) | [feat: filter SHOW SCHEMAS results by LIKE pattern (#541)](https://github.com/tekumara/fakesnow/pull/541) | `2026-12-15` |
 | [`xuanyustudio/LocalMiniDrama`](https://github.com/xuanyustudio/LocalMiniDrama) | [fix: fetch external reference images in Gemini video API under localhost files_base_url (#100)](https://github.com/xuanyustudio/LocalMiniDrama/pull/100) | `2026-12-15` |
 | [`defenseunicorns/pepr`](https://github.com/defenseunicorns/pepr) | [feat: warn when mutating name filter skips generateName CREATE (#3513)](https://github.com/defenseunicorns/pepr/pull/3513) | `2026-12-14` |
 | [`spark-arena/sparkrun`](https://github.com/spark-arena/sparkrun) | [fix(proxy): rotate gateway and autodiscover logs before truncating (#353)](https://github.com/spark-arena/sparkrun/pull/353) | `2026-12-13` |
 | [`MarketSquare/robotframework-browser`](https://github.com/MarketSquare/robotframework-browser) | [fix: require visibility before waiting for stable element state (#5720)](https://github.com/MarketSquare/robotframework-browser/pull/5720) | `2026-12-13` |
-| [`tekumara/fakesnow`](https://github.com/tekumara/fakesnow) | [fix: preserve duplicate column values in tuple cursor fetches (#539)](https://github.com/tekumara/fakesnow/pull/539) | `2026-12-13` |
-| [`slidevjs/slidev`](https://github.com/slidevjs/slidev) | [fix(parser): close a fenced block when the closing fence is indented differently (#2897)](https://github.com/slidevjs/slidev/pull/2897) | `2026-12-13` |
 
-<p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 19 merged external PRs →</a></p>
+<p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 21 merged external PRs →</a></p>
 <!-- RECENT-PRS:END -->
 
 ## 🐍 Contribution Graph
