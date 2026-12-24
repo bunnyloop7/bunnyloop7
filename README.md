@@ -8,8 +8,8 @@
 <p align="center">
   <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-21-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 21" /></a>
   <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-11-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 11" /></a>
-  <a href="https://github.com/bunnyloop7?tab=repositories"><img src="https://img.shields.io/badge/Public_Stars-10-d29922?style=for-the-badge" alt="Public Stars: 10" /></a>
-  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-2%2C033-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 2,033" /></a>
+  <a href="https://github.com/bunnyloop7?tab=repositories"><img src="https://img.shields.io/badge/Public_Stars-11-d29922?style=for-the-badge" alt="Public Stars: 11" /></a>
+  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-2%2C097-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 2,097" /></a>
 </p>
 <!-- KPI-BADGES:END -->
 
@@ -23,9 +23,9 @@
 | [**giterview**](https://github.com/bunnyloop7/giterview) | Cross-agent repository architecture Q&A & interview skill for Antigravity, Claude Code, Codex, OpenCode, and Grok Build | `Python` | ★ 7 |
 | [**draw2prompt**](https://github.com/bunnyloop7/draw2prompt) | Lightweight cross-platform visual annotation to AI prompt & coding agent instruction tool (Tauri v2) | `Rust` | ★ 1 |
 | [**prompt-sharpen**](https://github.com/bunnyloop7/prompt-sharpen) | Rewrite vague requests into precise expert terms, show the rewrite first, then proceed (Korean, English, Japanese, Chinese) | `PowerShell` | ★ 1 |
+| [**MacBatteryGuard**](https://github.com/bunnyloop7/MacBatteryGuard) | Native macOS menu bar app for Apple Silicon battery longevity (Auto-Optimal 70-80% Sailing, Thermal Guard, Calibration) + Coding Agent Slee… | `Swift` | ★ 1 |
 | [**najeon**](https://github.com/bunnyloop7/najeon) | Korean mother-of-pearl lacquerware (나전칠기) WebGL2 text & button agent skill | `HTML` | ★ 1 |
 | [**ask2clip**](https://github.com/bunnyloop7/ask2clip) | Lightweight desktop app to cut and combine segments from online videos with a global hotkey or natural-language requests (design phase). | `—` | ★ 0 |
-| [**MacBatteryGuard**](https://github.com/bunnyloop7/MacBatteryGuard) | Native macOS menu bar app for Apple Silicon battery longevity (Auto-Optimal 70-80% Sailing, Thermal Guard, Calibration) + Coding Agent Slee… | `Swift` | ★ 0 |
 <!-- FEATURED-PROJECTS:END -->
 
 ## 📊 Open-Source Impact & Star History
@@ -39,7 +39,7 @@
       <img alt="External Open-Source PRs Counter" src="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/external-prs-dark.svg" width="49%" />
     </picture>
   </a>
-  <a href="https://star-history.com/#bunnyloop7/giterview&bunnyloop7/draw2prompt&bunnyloop7/najeon&bunnyloop7/prompt-sharpen&bunnyloop7/ask2clip&bunnyloop7/MacBatteryGuard&Date">
+  <a href="https://star-history.com/#bunnyloop7/giterview&bunnyloop7/draw2prompt&bunnyloop7/MacBatteryGuard&bunnyloop7/najeon&bunnyloop7/prompt-sharpen&bunnyloop7/ask2clip&Date">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/star-history-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bunnyloop7/bunnyloop7/output/star-history-light.svg" />
