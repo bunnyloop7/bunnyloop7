@@ -96,6 +96,7 @@
 
 <p align="center">
   <a href="https://buymeacoffee.com/bunnyloop"><img src="https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" /></a>
+  <a href="https://github.com/sponsors/bunnyloop7"><img src="https://img.shields.io/badge/GitHub_Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor me on GitHub" /></a>
 </p>
 
 <p align="center">
