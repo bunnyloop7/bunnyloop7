@@ -6,10 +6,10 @@
 
 <!-- KPI-BADGES:START -->
 <p align="center">
-  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-22-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 22" /></a>
-  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-12-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 12" /></a>
+  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_PRs_Merged-23-8250df?style=for-the-badge&logo=git&logoColor=white" alt="External PRs Merged: 23" /></a>
+  <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7"><img src="https://img.shields.io/badge/External_Repos-13-0969da?style=for-the-badge&logo=github&logoColor=white" alt="External Repos: 13" /></a>
   <a href="https://github.com/bunnyloop7?tab=repositories"><img src="https://img.shields.io/badge/Public_Stars-12-d29922?style=for-the-badge" alt="Public Stars: 12" /></a>
-  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-2%2C359-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 2,359" /></a>
+  <a href="https://github.com/bunnyloop7"><img src="https://img.shields.io/badge/1Y_Contributions-2%2C381-2da44e?style=for-the-badge&logo=github&logoColor=white" alt="1Y Contributions: 2,381" /></a>
 </p>
 <!-- KPI-BADGES:END -->
 
@@ -54,6 +54,7 @@
 <!-- RECENT-PRS:START -->
 | Repository | Pull Request | Merged |
 | :--- | :--- | :---: |
+| [`wzyn20051216/solidworks-automation-skill`](https://github.com/wzyn20051216/solidworks-automation-skill) | [修复: 纠正 uiConfig.changeSnapshot 传入 disabled 参数时的布尔反转 (#119)](https://github.com/wzyn20051216/solidworks-automation-skill/pull/119) | `2026-12-29` |
 | [`avwo/whistle`](https://github.com/avwo/whistle) | [fix: only mark options.isClient for client configs in getOptions (#1400)](https://github.com/avwo/whistle/pull/1400) | `2026-12-28` |
 | [`stenciljs/core`](https://github.com/stenciljs/core) | [fix(build): rebuild when component docs change in watch mode with --docs (#7082)](https://github.com/stenciljs/core/pull/7082) | `2026-12-21` |
 | [`reubano/csv2ofx`](https://github.com/reubano/csv2ofx) | [Emit CREDITCARDMSGSRSV1 for CREDITLINE OFX statements (#170)](https://github.com/reubano/csv2ofx/pull/170) | `2026-12-21` |
@@ -61,9 +62,8 @@
 | [`tekumara/fakesnow`](https://github.com/tekumara/fakesnow) | [feat: filter SHOW SCHEMAS results by LIKE pattern (#541)](https://github.com/tekumara/fakesnow/pull/541) | `2026-12-15` |
 | [`xuanyustudio/LocalMiniDrama`](https://github.com/xuanyustudio/LocalMiniDrama) | [fix: fetch external reference images in Gemini video API under localhost files_base_url (#100)](https://github.com/xuanyustudio/LocalMiniDrama/pull/100) | `2026-12-15` |
 | [`defenseunicorns/pepr`](https://github.com/defenseunicorns/pepr) | [feat: warn when mutating name filter skips generateName CREATE (#3513)](https://github.com/defenseunicorns/pepr/pull/3513) | `2026-12-14` |
-| [`spark-arena/sparkrun`](https://github.com/spark-arena/sparkrun) | [fix(proxy): rotate gateway and autodiscover logs before truncating (#353)](https://github.com/spark-arena/sparkrun/pull/353) | `2026-12-13` |
 
-<p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 22 merged external PRs →</a></p>
+<p align="right"><a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Abunnyloop7+-user%3Abunnyloop7">View all 23 merged external PRs →</a></p>
 <!-- RECENT-PRS:END -->
 
 ## 🐍 Contribution Graph
