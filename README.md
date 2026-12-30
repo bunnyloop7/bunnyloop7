@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/dancing-dog.gif" alt="A white dog dancing on a sofa" width="320" />
+<img src="assets/dancing-dog.jpg" alt="A white dog dancing on a sofa" width="320" />
 
 # Hi, I'm bunny seo 👋
 
