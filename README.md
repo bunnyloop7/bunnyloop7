@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/dancing-dog.gif" alt="A white dog dancing on a sofa" width="320" />
+
 # Hi, I'm bunny seo 👋
 
 **Open-Source Contributor · AI Agent Tooling & Developer Workflows**
